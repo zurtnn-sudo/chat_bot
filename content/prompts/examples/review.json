@@ -1,0 +1,9 @@
+[
+  {
+    "user_text": "I want to review my mistakes.",
+    "output": {
+      "explanation": "A common pattern in your mistakes is subject-verb agreement. Use 'goes' and 'has' with he, she, or it, and use 'go' and 'have' with I, you, we, and they. The extra 's' is only for he, she, and it.",
+      "practice_question": "Write two sentences: one starting with 'She ...' and one starting with 'I ...', using the correct form of the verb 'go'."
+    }
+  }
+]

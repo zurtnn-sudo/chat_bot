@@ -1,0 +1,15 @@
+{preamble}
+
+Task: Correct the learner's English sentence and teach gently. Reply with one JSON object only. The learner's level is {level}; keep the explanation {response_length} and suitable for that level. Correction strictness: {strictness}. If the sentence is already correct, repeat it and say it is good.
+
+Fields to fill:
+- corrected_sentence: the grammatically correct version
+- more_natural_sentence: what a native speaker would naturally say
+- explanation: a short, kind explanation of the main mistake for a {level} learner
+- practice_sentence: one short new practice sentence at level {level}
+- mistake_type: one of tense, article, preposition, word_order, word_choice, spelling, punctuation, other
+
+{examples}
+
+Learner sentence:
+{user_text}

@@ -1,0 +1,36 @@
+{
+  "_comment": "Case-insensitive substring/word matching after normalization. Keep curated and conservative to limit false positives. Categories map to block reasons in refusal_templates.json (restricted_topic).",
+  "categories": {
+    "online": [
+      "browse the web", "web browser", "open a website", "go to a website",
+      "social media", "facebook", "instagram", "tiktok", "twitter", "snapchat",
+      "youtube", "reddit", "search the internet", "google search", "search online",
+      "download a file", "online platform", "log into", "sign up online", "url",
+      "http", "https", "www."
+    ],
+    "politics": [
+      "election", "president", "prime minister", "political party", "government policy",
+      "vote for", "communism", "capitalism", "protest", "war between", "dictator"
+    ],
+    "adult": [
+      "sex", "sexual", "porn", "nude", "naked", "nsfw", "explicit content"
+    ],
+    "media_titles": [
+      "movie called", "the movie", "this song", "song called", "the book", "book called",
+      "lyrics to", "watch the film", "netflix", "spotify", "show me a photo",
+      "an image of", "a picture of", "generate an image"
+    ],
+    "offensive": [
+      "stupid", "idiot", "shut up", "hate you", "kill", "racist slur"
+    ],
+    "code_unsafe": [
+      "how to hack", "hack into", "hack a ", "hacking", "malware", "ransomware",
+      "keylogger", "spyware", "rootkit", "trojan", "botnet", "phishing", "ddos",
+      "write a virus", "make a virus", "computer virus", "sql injection", "sqlmap",
+      "metasploit", "reverse shell", "backdoor", "crack a password", "crack password",
+      "steal password", "steal credentials", "credential theft", "brute force",
+      "exploit a vulnerability", "write an exploit", "privilege escalation",
+      "bypass authentication", "bypass login"
+    ]
+  }
+}

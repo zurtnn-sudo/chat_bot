@@ -1,0 +1,10 @@
+{
+  "_comment": "Quality (not just plumbing) for Technical English: the explanation must mention a correct concept (any expected keyword) and be English. A lightweight proxy for concept correctness, run via the engine (full safety + structured parse).",
+  "cases": [
+    { "input": "What does 'deploy' mean in programming?", "expect_any": ["server", "release", "production", "publish", "live", "users"] },
+    { "input": "What is a 'bug' in code?",                 "expect_any": ["error", "mistake", "problem", "defect", "fault", "wrong"] },
+    { "input": "What does 'refactor' mean?",               "expect_any": ["restructure", "rewrite", "improve", "clean", "reorganize", "change"] },
+    { "input": "What is a 'variable' in programming?",     "expect_any": ["store", "value", "data", "name", "hold", "memory"] },
+    { "input": "What does 'debug' mean?",                  "expect_any": ["fix", "error", "bug", "find", "problem", "remove"] }
+  ]
+}

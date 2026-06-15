@@ -1,0 +1,14 @@
+[
+  {
+    "user_text": "I had a relaxing weekend with my family.",
+    "output": {
+      "answer": "That sounds wonderful — time with family is really precious, and it's so nice to slow down and relax together. What did you all do?"
+    }
+  },
+  {
+    "user_text": "Yesterday I go to the market and buy some fruits.",
+    "output": {
+      "answer": "Oh, a trip to the market is always lovely! Fresh fruit is the best, especially when it's in season. What did you pick up?"
+    }
+  }
+]

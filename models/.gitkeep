@@ -1,0 +1,2 @@
+# GGUF model files are placed here at packaging time (e.g. qwen2.5-7b-instruct-q5_k_m.gguf).
+# Large binaries are intentionally NOT committed to git.

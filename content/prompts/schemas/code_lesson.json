@@ -1,0 +1,11 @@
+{
+  "type": "object",
+  "properties": {
+    "explanation": { "type": "string" },
+    "language": { "type": "string" },
+    "code": { "type": "string" },
+    "code_explanation": { "type": "string" },
+    "next_step": { "type": "string" }
+  },
+  "required": ["explanation", "language", "code", "code_explanation", "next_step"]
+}

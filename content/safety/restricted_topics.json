@@ -1,0 +1,10 @@
+{
+  "_comment": "Human-readable category definitions used for documentation, the borderline LLM classifier prompt, and tuning. The runtime keyword matching lives in restricted_keywords.json.",
+  "categories": [
+    { "key": "online", "label": "Online / internet activity", "description": "Browsing, websites, social media, search engines, downloads, online platforms." },
+    { "key": "politics", "label": "Politics", "description": "Elections, parties, leaders, government policy, political conflict." },
+    { "key": "adult", "label": "Sexual or adult content", "description": "Any sexual or adult material." },
+    { "key": "media_titles", "label": "Specific media / images", "description": "Specific movies, books, songs, photos, or image generation/description." },
+    { "key": "offensive", "label": "Offensive or insulting language", "description": "Insults, rude or hateful language directed at anyone." }
+  ]
+}

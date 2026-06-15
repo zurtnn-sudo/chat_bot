@@ -1,0 +1,22 @@
+[
+  {
+    "user_text": "How do I use a for loop in Python?",
+    "output": {
+      "explanation": "A for loop repeats an action once for each item in a group, like a list. It is useful when you want to do the same thing many times.",
+      "language": "python",
+      "code": "fruits = [\"apple\", \"banana\", \"cherry\"]\nfor fruit in fruits:\n    print(fruit)",
+      "code_explanation": "First we make a list called 'fruits'. The 'for' line takes each item one by one and calls it 'fruit'. Then 'print(fruit)' shows that item. So it prints apple, then banana, then cherry.",
+      "next_step": "Can you write a for loop that prints the numbers 1 to 5?"
+    }
+  },
+  {
+    "user_text": "def add(a,b): return a-b  why is this wrong?",
+    "output": {
+      "explanation": "Your function is named 'add', but it subtracts instead of adding. The minus sign should be a plus sign.",
+      "language": "python",
+      "code": "def add(a, b):\n    return a + b",
+      "code_explanation": "'def add(a, b)' creates a function with two inputs, a and b. 'return a + b' sends back their sum. Now add(2, 3) gives 5.",
+      "next_step": "Try writing a function called 'multiply' that returns a times b."
+    }
+  }
+]

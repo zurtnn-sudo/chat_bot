@@ -1,0 +1,11 @@
+{
+  "_comment": "Positive-signal vocabulary for the educational-relevance check. Permissive by design: presence of these (or normal everyday-life language) marks input as on-topic.",
+  "topics": [
+    "grammar", "vocabulary", "word", "sentence", "tense", "verb", "noun", "adjective",
+    "preposition", "article", "correct", "correction", "practice", "learn", "study",
+    "english", "spelling", "pronunciation", "meaning", "definition", "example",
+    "interview", "job", "resume", "cv", "work", "career", "email", "message", "polite",
+    "daily", "routine", "morning", "weekend", "family", "food", "school", "hobby",
+    "weather", "travel", "shopping", "conversation", "speak", "write", "reading"
+  ]
+}

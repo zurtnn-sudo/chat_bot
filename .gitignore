@@ -1,0 +1,23 @@
+# Exclude only non-project junk so the whole project still uploads.
+# (The two oversized model weights were removed locally; everything else —
+#  source, content, docs, the node_modules/.venv zips, dependency_programe,
+#  and the models folder placeholders — is committed. Big binaries go via LFS.)
+
+# Python bytecode + caches (regenerated automatically)
+__pycache__/
+*.pyc
+*.pyo
+
+# Runtime database / state (per-user data)
+/backend/var/
+*.db
+*.sqlite
+*.sqlite3
+
+# Stray backups / editor + OS noise
+*.bak
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+*.log

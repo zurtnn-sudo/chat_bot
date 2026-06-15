@@ -1,0 +1,24 @@
+{
+  "name": "english-tutor",
+  "version": "0.2.0",
+  "description": "Offline English Learning Desktop Tutor — thin client (React + Vite + Electron)",
+  "main": "src/main/main.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "start": "electron ."
+  },
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "highlight.js": "^11.11.1",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "electron": "^30.0.0",
+    "vite": "^6.0.0"
+  }
+}

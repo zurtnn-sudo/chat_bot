@@ -1,0 +1,28 @@
+# English Tutor backend — Python 3.10 runtime dependencies (pinned).
+#
+# Offline install (no internet) from the bundled wheels:
+#   pip install --no-index --find-links ../dependency_programe/wheels -r requirements.txt
+#
+# NOTE on llama-cpp-python: the bundled wheel is built for AVX2 (no AVX512), to
+# match CPUs like the Intel i7-12700. The generic PyPI/abetlen wheel uses AVX512
+# and crashes on load (0xc000001d) on such CPUs. Always install it from the
+# bundled wheels, not from the internet.
+
+fastapi==0.136.3
+uvicorn==0.48.0
+pydantic==2.13.4
+httpx==0.28.1
+SQLAlchemy==2.0.50
+PyMySQL==1.2.0
+lingua-language-detector==2.1.1
+llama-cpp-python==0.3.25
+
+# Voice features (all use runtime CPU dispatch — stock wheels run on AVX2-only CPUs):
+python-multipart==0.0.32     # FastAPI multipart parsing for the /stt audio upload
+faster-whisper==1.2.1        # speech-to-text (Whisper via CTranslate2)
+ctranslate2==4.8.0
+av==17.1.0                   # audio decode (bundles ffmpeg) for the browser's WebM/Opus
+onnxruntime==1.23.2          # faster-whisper VAD + Piper inference
+tokenizers==0.23.1
+huggingface-hub==1.18.0
+piper-tts==1.4.2             # text-to-speech (ONNX; bundles its espeak-ng phonemizer)

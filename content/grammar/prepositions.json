@@ -1,0 +1,11 @@
+{
+  "topic": "Prepositions of time and place",
+  "level": "A2-B1",
+  "rules": [
+    { "rule": "Use 'at' for a specific time.", "example": "at 7 o'clock, at night" },
+    { "rule": "Use 'on' for days and dates.", "example": "on Monday, on July 5th" },
+    { "rule": "Use 'in' for months, years, and longer periods.", "example": "in May, in 2026, in the morning" },
+    { "rule": "Use 'at' for a point/place, 'in' for an enclosed space.", "example": "at the door, in the room" },
+    { "rule": "Say 'at home' (not 'in home').", "example": "I am at home today." }
+  ]
+}

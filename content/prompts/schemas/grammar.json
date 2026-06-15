@@ -1,0 +1,14 @@
+{
+  "type": "object",
+  "properties": {
+    "corrected_sentence": { "type": "string" },
+    "more_natural_sentence": { "type": "string" },
+    "explanation": { "type": "string" },
+    "practice_sentence": { "type": "string" },
+    "mistake_type": {
+      "type": "string",
+      "enum": ["tense", "article", "preposition", "word_order", "word_choice", "spelling", "punctuation", "other"]
+    }
+  },
+  "required": ["corrected_sentence", "more_natural_sentence", "explanation", "practice_sentence", "mistake_type"]
+}

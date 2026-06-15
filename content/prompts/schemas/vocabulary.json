@@ -1,0 +1,16 @@
+{
+  "type": "object",
+  "properties": {
+    "word_1": { "type": "string" },
+    "definition_1": { "type": "string" },
+    "example_1": { "type": "string" },
+    "word_2": { "type": "string" },
+    "definition_2": { "type": "string" },
+    "example_2": { "type": "string" },
+    "word_3": { "type": "string" },
+    "definition_3": { "type": "string" },
+    "example_3": { "type": "string" },
+    "practice_question": { "type": "string" }
+  },
+  "required": ["word_1", "definition_1", "example_1", "word_2", "definition_2", "example_2", "word_3", "definition_3", "example_3", "practice_question"]
+}

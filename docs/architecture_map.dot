@@ -1,0 +1,182 @@
+digraph EnglishTutor {
+  graph [rankdir=TB, fontname="Segoe UI", fontsize=22, labelloc=t, nodesep=0.35, ranksep=0.7,
+         label=<<B>Offline English &amp; Coding Tutor — Project Architecture Map</B><BR/>
+                <FONT POINT-SIZE="13">React 19 + Vite (Electron) thin client  •  Python 3.10 FastAPI server  •  in-process llama.cpp (GGUF) + Whisper (STT) + Piper (TTS)  •  SQLite / MySQL  —  100% offline</FONT>>];
+  node  [shape=box, style="rounded,filled", fontname="Segoe UI", fontsize=11, margin="0.12,0.07"];
+  edge  [fontname="Segoe UI", fontsize=10, color="#94a3b8"];
+
+  /* ============================ 1. CLIENT ============================ */
+  subgraph cluster_ui {
+    label=<<B>1 · DESKTOP CLIENT — React 19 + Vite in Electron</B>  (electron/)>; style="rounded,filled"; color="#bfdbfe"; fillcolor="#eff6ff"; fontsize=14;
+
+    ui_main   [fillcolor="#dbeafe", label=<<B>src/main/main.js</B><BR/><FONT POINT-SIZE="9">Electron main: BrowserWindow, loads dist/index.html<BR/>grants microphone permission · autoplay for TTS · thin client (no sidecar)</FONT>>];
+    ui_app    [fillcolor="#dbeafe", label=<<B>renderer/App.jsx</B><BR/><FONT POINT-SIZE="9">auth gate: shows Login until a token exists, then Tutor</FONT>>];
+    ui_login  [fillcolor="#dbeafe", label=<<B>renderer/Login.jsx</B><BR/><FONT POINT-SIZE="9">server URL + username/password<BR/>register / login → bearer token</FONT>>];
+    ui_tutor  [fillcolor="#dbeafe", label=<<B>renderer/Tutor.jsx</B><BR/><FONT POINT-SIZE="9">left sidebar modes · streamed bubbles · per-mode history<BR/>voice: 🎤 dictate · 🎧 hands-free · 🔊 play · Progress drawer</FONT>>];
+    ui_code   [fillcolor="#dbeafe", label=<<B>renderer/CodeBlock.jsx</B><BR/><FONT POINT-SIZE="9">highlight.js — syntax-highlighted code + Copy</FONT>>];
+    ui_api    [fillcolor="#dbeafe", label=<<B>renderer/api.js</B><BR/><FONT POINT-SIZE="9">token-aware fetch · chatStream() reads SSE<BR/>stt(blob) · tts(text) · settings/stats/mistakes…</FONT>>];
+    ui_theme  [fillcolor="#dbeafe", label=<<B>renderer/theme.js</B><BR/><FONT POINT-SIZE="9">light / dark</FONT>>];
+
+    ui_main  -> ui_app   [label="loads SPA"];
+    ui_app   -> ui_login [style=dashed];
+    ui_app   -> ui_tutor [label="when authed"];
+    ui_tutor -> ui_code  [style=dashed, label="code mode"];
+    ui_tutor -> ui_api   [label="mode+text · audio"];
+    ui_login -> ui_api   [style=dashed, label="auth"];
+    ui_tutor -> ui_theme [style=dashed];
+  }
+
+  /* ============================ TRANSPORT ============================ */
+  endpoints [shape=note, fillcolor="#f1f5f9", style="filled",
+    label=<<B>HTTP — 127.0.0.1 (LAN only with --allow-lan)</B><BR ALIGN="LEFT"/>
+           <FONT POINT-SIZE="10">Bearer token on every data route · GuardMiddleware (413 size / 429 rate) · CORS<BR ALIGN="LEFT"/>
+           POST /chat/stream (SSE) · /chat · /stt · /tts<BR ALIGN="LEFT"/>
+           POST /auth/register /auth/login · GET /runtime /health<BR ALIGN="LEFT"/>
+           GET /settings /stats /mistakes /vocabulary /lessons · /admin/users</FONT><BR ALIGN="LEFT"/>>];
+
+  /* ============================ 2. BACKEND ============================ */
+  subgraph cluster_backend {
+    label=<<B>2 · PYTHON 3.10 SERVER — FastAPI</B>  (backend/app/)>; style="rounded,filled"; color="#86efac"; fillcolor="#f0fdf4"; fontsize=14;
+
+    app_main   [fillcolor="#dcfce7", label=<<B>main.py</B><BR/><FONT POINT-SIZE="9">build_app() · lifespan (open DB, load rules/prompts,<BR/>build connectors, warm model) · routes · SSE</FONT>>];
+    app_config [fillcolor="#dcfce7", label=<<B>config.py</B><BR/><FONT POINT-SIZE="9">Config / load_config() · CLI+env<BR/>runtime · model paths · workers · limits</FONT>>];
+    app_mw     [fillcolor="#dcfce7", label=<<B>middleware.py</B><BR/><FONT POINT-SIZE="9">GuardMiddleware (pure ASGI): size + per-IP rate<BR/>/stt gets the larger audio cap</FONT>>];
+    app_sec    [fillcolor="#dcfce7", label=<<B>security.py</B><BR/><FONT POINT-SIZE="9">PBKDF2 hash · opaque bearer tokens</FONT>>];
+
+    /* ---- Engine ---- */
+    subgraph cluster_engine {
+      label=<<B>Tutor Engine</B>  (core/)>; style="rounded,filled"; color="#fcd34d"; fillcolor="#fffbeb"; fontsize=12;
+      eng_prepare  [fillcolor="#fef9c3", label=<<B>_prepare()</B><BR/><FONT POINT-SIZE="9">settings · session · history · save msg<BR/>classify_pre_model · meta · grounding · build prompt</FONT>>];
+      eng_stream   [fillcolor="#fef9c3", label=<<B>handle_chat_stream()</B><BR/><FONT POINT-SIZE="9">generate_stream loop · in-stream scan<BR/>render_partial → progress (SSE)</FONT>>];
+      eng_finalize [fillcolor="#fef9c3", label=<<B>_finalize()</B><BR/><FONT POINT-SIZE="9">parse_json · validate_structured<BR/>render_final · speech_text · persist</FONT>>];
+      eng_meta     [fillcolor="#fef9c3", label=<<B>core/meta.py</B><BR/><FONT POINT-SIZE="9">identity/help questions → canned reply, 0 model calls</FONT>>];
+      eng_schemas  [fillcolor="#fef9c3", label=<<B>core/schemas.py</B><BR/><FONT POINT-SIZE="9">ChatRequest/Response · Settings · Auth · TTS</FONT>>];
+    }
+
+    /* ---- Safety ---- */
+    subgraph cluster_safety {
+      label=<<B>Safety — 3 layers, mode-aware (safety/)</B>>; style="rounded,filled"; color="#fca5a5"; fillcolor="#fef2f2"; fontsize=12;
+      saf_pipeline [fillcolor="#fee2e2", label=<<B>pipeline.classify_pre_model()</B><BR/><FONT POINT-SIZE="9">Layer 1 — one verdict source</FONT>>];
+      saf_lang     [fillcolor="#fee2e2", label=<<B>language_check.is_english()</B><BR/><FONT POINT-SIZE="9">lingua (offline) → heuristic fallback</FONT>>];
+      saf_pre      [fillcolor="#fee2e2", label=<<B>prefilter.check_restricted(categories)</B><BR/><FONT POINT-SIZE="9">keyword/category match · also in-stream (3a)</FONT>>];
+      saf_rel      [fillcolor="#fee2e2", label=<<B>relevance.py</B>>];
+      saf_post     [fillcolor="#fee2e2", label=<<B>postfilter.validate_structured()</B><BR/><FONT POINT-SIZE="9">Layer 3 — fields · English-only (code exempt) · no leak</FONT>>];
+      saf_loader   [fillcolor="#fee2e2", label=<<B>loader.load_safety_rules()</B>>];
+    }
+
+    /* ---- Modes + Prompts ---- */
+    subgraph cluster_modes {
+      label=<<B>Modes + Prompts</B>>; style="rounded,filled"; color="#fdba74"; fillcolor="#fff7ed"; fontsize=12;
+      mode_registry [fillcolor="#ffedd5", label=<<B>modes/registry.py — MODES ×4</B><BR/><FONT POINT-SIZE="9"><B>grammar</B> · <B>free</B> (chat) · <B>vocab</B> · <B>tech</B> (code)<BR/>ModeSpec: template · schema · display/speech_fields ·<BR/>english_check_fields · restricted_categories · grounding</FONT>>];
+      mode_struct   [fillcolor="#ffedd5", label=<<B>modes/structured.py</B><BR/><FONT POINT-SIZE="9">parse_json · render_partial (stream) · render_final</FONT>>];
+      prm           [fillcolor="#ffedd5", label=<<B>prompts/prompt_manager.py</B><BR/><FONT POINT-SIZE="9">build() · schema() · few-shot examples<BR/>SHARED_PREAMBLE (English-only / safe / not a person)</FONT>>];
+    }
+
+    /* ---- Model + Voice ---- */
+    subgraph cluster_model {
+      label=<<B>Model &amp; Voice Connectors</B>  (model/)>; style="rounded,filled"; color="#c4b5fd"; fillcolor="#f5f3ff"; fontsize=12;
+      mdl_factory [fillcolor="#ede9fe", label=<<B>factory.py</B><BR/><FONT POINT-SIZE="9">build_connector · build_stt_connector · build_tts_connector<BR/>auto threads (8 gen / 12 batch)</FONT>>];
+      mdl_conn    [fillcolor="#ede9fe", label=<<B>connector.py (ABC)</B><BR/><FONT POINT-SIZE="9">generate() · generate_stream()<BR/>response_format=schema → GBNF</FONT>>];
+      mdl_llama   [fillcolor="#ede9fe", label=<<B>llamacpp_connector.py ★</B><BR/><FONT POINT-SIZE="9">worker pool · constrained JSON · RAM cache · AVX2</FONT>>];
+      mdl_ollama  [fillcolor="#ede9fe", label=<<B>ollama_connector.py</B><BR/><FONT POINT-SIZE="9">dev alternative (HTTP)</FONT>>];
+      mdl_stt     [fillcolor="#ede9fe", label=<<B>stt_connector.py</B><BR/><FONT POINT-SIZE="9">faster-whisper (CTranslate2) · forces English</FONT>>];
+      mdl_tts     [fillcolor="#ede9fe", label=<<B>tts_connector.py</B><BR/><FONT POINT-SIZE="9">Piper (ONNX) → WAV</FONT>>];
+    }
+
+    /* ---- DB ---- */
+    subgraph cluster_db {
+      label=<<B>Database</B>  (db/) — SQLAlchemy Core, portable SQLite↔MySQL>; style="rounded,filled"; color="#5eead4"; fillcolor="#f0fdfa"; fontsize=12;
+      db_database [fillcolor="#ccfbf1", label=<<B>database.py</B><BR/><FONT POINT-SIZE="9">tables · create_all · additive auto-migration</FONT>>];
+      db_repos    [fillcolor="#ccfbf1", label=<<B>repositories.py</B><BR/><FONT POINT-SIZE="9">users · auth_tokens · sessions · messages ·<BR/>mistakes · vocabulary · settings (all per-user)</FONT>>];
+    }
+  }
+
+  /* ============================ 3. LOCAL DATA ============================ */
+  subgraph cluster_data {
+    label=<<B>3 · LOCAL DATA / MODELS (on disk, never downloaded at runtime)</B>>; style="rounded,filled"; color="#cbd5e1"; fillcolor="#f8fafc"; fontsize=14;
+    data_safety  [shape=folder, fillcolor="#fee2e2", label=<<B>content/safety/*.json</B><BR/><FONT POINT-SIZE="9">restricted_keywords (incl. code_unsafe)<BR/>safe_topics · refusal_templates</FONT>>];
+    data_prompts [shape=folder, fillcolor="#ffedd5", label=<<B>content/prompts/</B><BR/><FONT POINT-SIZE="9">*.txt templates · schemas/*.json · examples/*.json</FONT>>];
+    data_content [shape=folder, fillcolor="#fff7ed", label=<<B>content/{vocabulary,practice,grammar}</B><BR/><FONT POINT-SIZE="9">curated word banks · daily questions · grammar reference</FONT>>];
+    data_model   [shape=cylinder, fillcolor="#ede9fe", label=<<B>models/qwen2.5-7b-instruct-q5_k_m.gguf</B><BR/><FONT POINT-SIZE="9">~5.4 GB · Q5_K_M · the tutor LLM</FONT>>];
+    data_whisper [shape=cylinder, fillcolor="#ede9fe", label=<<B>models/whisper/medium.en</B><BR/><FONT POINT-SIZE="9">~1.5 GB · speech-to-text</FONT>>];
+    data_piper   [shape=cylinder, fillcolor="#ede9fe", label=<<B>models/piper/*.onnx</B><BR/><FONT POINT-SIZE="9">text-to-speech voice</FONT>>];
+    data_sqlite  [shape=cylinder, fillcolor="#ccfbf1", label=<<B>tutor.db (SQLite) / MySQL</B><BR/><FONT POINT-SIZE="9">users · sessions · messages · mistakes ·<BR/>vocabulary · settings · blocked_requests</FONT>>];
+  }
+
+  /* ============================ SIDE: EVAL + PACKAGING ============================ */
+  eval [shape=component, fillcolor="#e2e8f0", style=filled,
+    label=<<B>tests/eval/run_eval.py</B>  (offline quality gate)<BR/><FONT POINT-SIZE="9">safety · meta · per-mode (4) · quality</FONT>>];
+  pkg  [shape=component, fillcolor="#e2e8f0", style=filled,
+    label=<<B>Offline packaging</B><BR/><FONT POINT-SIZE="9">dependency_programe/ (Python+Node installers, 56 wheels)<BR/>setup_offline.bat · run_server.bat · DEPLOY_OFFLINE.md</FONT>>];
+
+  /* ============================ MAIN REQUEST FLOW (bold blue) ============================ */
+  edge [color="#2563eb", penwidth=2.0, fontcolor="#1d4ed8"];
+  ui_api      -> endpoints   [label="① POST /chat/stream"];
+  endpoints   -> app_main    [label="② route (token check)"];
+  app_main    -> eng_stream  [label="③ handle_chat_stream"];
+  eng_stream  -> eng_prepare [label="④ prepare + pre-filter"];
+  eng_prepare -> mdl_conn    [label="⑥ generate_stream (constrained)"];
+  eng_stream  -> eng_finalize[label="⑧ on complete"];
+  eng_finalize-> endpoints   [label="⑩ done (SSE)", style=bold];
+  endpoints   -> ui_tutor    [label="progress + done → render", constraint=false];
+
+  /* ---- prepare wiring (purple) ---- */
+  edge [color="#9333ea", penwidth=1.3, fontcolor="#7e22ce"];
+  eng_prepare -> eng_meta      [label="⑤a meta?"];
+  eng_prepare -> mode_registry [label="⑤b spec"];
+  eng_prepare -> prm           [label="build prompt"];
+  eng_stream  -> mode_struct   [label="⑦ render_partial"];
+  eng_finalize-> mode_struct   [label="parse/render_final"];
+
+  /* ---- voice flow (teal) ---- */
+  edge [color="#0d9488", penwidth=1.6, fontcolor="#0f766e"];
+  ui_tutor -> endpoints [label="🎤 POST /stt (audio)", constraint=false];
+  ui_tutor -> endpoints [label="🔊 POST /tts (text)", constraint=false];
+  app_main -> mdl_stt   [label="transcribe → text"];
+  app_main -> mdl_tts   [label="synthesize → WAV"];
+
+  /* ---- safety flow (red) ---- */
+  edge [color="#dc2626", penwidth=1.6, fontcolor="#b91c1c"];
+  eng_prepare -> saf_pipeline [label="Layer 1"];
+  saf_pipeline -> saf_lang;
+  saf_pipeline -> saf_pre;
+  saf_pipeline -> saf_rel;
+  eng_stream  -> saf_pre  [label="Layer 3a in-stream", constraint=false];
+  eng_finalize-> saf_post [label="Layer 3 post-filter"];
+
+  blocked [shape=octagon, style=filled, fillcolor="#fee2e2", color="#dc2626", fontcolor="#b91c1c",
+    label=<<B>BLOCKED →</B> refusal template<BR/><FONT POINT-SIZE="9">non-English / restricted / off-topic<BR/><B>NO model call</B> · logged</FONT>>];
+  eng_prepare -> blocked [label="if verdict ≠ allow", style=bold];
+  blocked -> endpoints   [label="instant", constraint=false];
+
+  /* ---- model + voice + db loads (gray) ---- */
+  edge [color="#64748b", penwidth=1.2, fontcolor="#475569", style=solid];
+  mdl_conn   -> mdl_llama  [label="default"];
+  mdl_conn   -> mdl_ollama [label="dev", style=dashed];
+  mdl_factory-> mdl_conn   [style=dashed];
+  mdl_llama  -> data_model   [label="loads GGUF"];
+  mdl_stt    -> data_whisper [label="loads"];
+  mdl_tts    -> data_piper   [label="loads"];
+  eng_finalize -> db_repos [label="⑨ persist"];
+  db_repos   -> data_sqlite;
+  db_database-> data_sqlite [style=dashed, label="migrate"];
+  eng_prepare -> db_repos  [label="session/history", style=dashed];
+  app_sec    -> db_repos   [style=dashed, label="hash/token"];
+
+  /* ---- content loads (gray dashed) ---- */
+  edge [color="#94a3b8", penwidth=1.0, style=dashed, fontcolor="#64748b"];
+  saf_loader -> data_safety  [dir=back, label="loads"];
+  prm        -> data_prompts [dir=back, label="loads"];
+  prm        -> data_content [dir=back, label="grounding"];
+  app_main   -> app_config   [style=dashed];
+  app_main   -> app_mw       [style=dashed, label="installs"];
+  app_main   -> mdl_factory  [style=dashed, label="lifespan: build+warm"];
+  app_main   -> db_database  [style=dashed, label="lifespan: open"];
+  app_main   -> saf_loader   [style=dashed, label="lifespan: load"];
+
+  /* eval + packaging (dotted) */
+  edge [color="#94a3b8", style=dotted];
+  eval -> eng_stream   [constraint=false, label="drives modes"];
+  eval -> saf_pipeline [constraint=false];
+  pkg  -> app_main     [constraint=false, label="installs + runs offline"];
+}

@@ -1,0 +1,26 @@
+[project]
+name = "english-tutor-backend"
+version = "0.1.0"
+description = "Offline English Learning Tutor - Python sidecar (FastAPI, local LLM, SQLite)"
+requires-python = ">=3.10"
+dependencies = [
+    "fastapi>=0.110",
+    "uvicorn>=0.29",
+    "pydantic>=2.6",
+    "httpx>=0.27",
+    # DB layer (portable across SQLite for dev and MySQL on the LAN server).
+    "SQLAlchemy>=2.0",
+    "PyMySQL>=1.1",   # MySQL driver (server); SQLite needs no driver
+    # Offline language identification. Optional at runtime: the language check
+    # degrades to a heuristic if this is not installed.
+    "lingua-language-detector>=2.0",
+]
+
+[project.optional-dependencies]
+# In-process GGUF runtime (no Ollama, no separate server). Optional at runtime:
+# the connector reports unavailable if this isn't installed.
+llamacpp = ["llama-cpp-python>=0.2.80"]
+dev = ["pytest>=8.0"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

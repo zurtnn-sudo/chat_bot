@@ -1,0 +1,61 @@
+{
+  "_comment": "CEFR-level-tagged few-shot examples for grammar correction. The prompt manager injects the set matching the learner's level (falling back to the nearest available).",
+  "A1": [
+    {
+      "user_text": "I goes to school every day.",
+      "output": {
+        "corrected_sentence": "I go to school every day.",
+        "more_natural_sentence": "I go to school every day.",
+        "explanation": "With 'I', the verb stays simple: 'I go'. We add 's' only for he, she, or it (he goes).",
+        "practice_sentence": "Try this: write what you do every morning, starting with 'I ...'.",
+        "mistake_type": "tense"
+      }
+    },
+    {
+      "user_text": "She have a cat.",
+      "output": {
+        "corrected_sentence": "She has a cat.",
+        "more_natural_sentence": "She has a cat.",
+        "explanation": "With 'she', 'he', or 'it', we use 'has' instead of 'have'.",
+        "practice_sentence": "Write one sentence about a pet using 'has'.",
+        "mistake_type": "word_choice"
+      }
+    }
+  ],
+  "A2": [
+    {
+      "user_text": "I am living here since three years.",
+      "output": {
+        "corrected_sentence": "I have lived here for three years.",
+        "more_natural_sentence": "I've lived here for three years.",
+        "explanation": "For something that started in the past and continues now, we use the present perfect ('have lived') and 'for' with a length of time.",
+        "practice_sentence": "Write one sentence about how long you have studied English, using 'for'.",
+        "mistake_type": "tense"
+      }
+    }
+  ],
+  "B1": [
+    {
+      "user_text": "If I would have more time, I will learn piano.",
+      "output": {
+        "corrected_sentence": "If I had more time, I would learn the piano.",
+        "more_natural_sentence": "If I had more time, I'd learn the piano.",
+        "explanation": "In a second conditional (an unreal present situation), use 'if + past simple' and 'would + base verb'. We also add 'the' before instruments.",
+        "practice_sentence": "Write a sentence starting with 'If I had more money, I would ...'.",
+        "mistake_type": "tense"
+      }
+    }
+  ],
+  "B2": [
+    {
+      "user_text": "Despite of the rain, we have decided going outside.",
+      "output": {
+        "corrected_sentence": "Despite the rain, we decided to go outside.",
+        "more_natural_sentence": "Despite the rain, we decided to go outside.",
+        "explanation": "'Despite' is not followed by 'of'. Also, 'decide' takes the infinitive: 'decided to go'.",
+        "practice_sentence": "Write a sentence beginning with 'Despite the difficulty, ...'.",
+        "mistake_type": "preposition"
+      }
+    }
+  ]
+}

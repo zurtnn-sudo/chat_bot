@@ -1,0 +1,11 @@
+{
+  "topic": "Common verb tenses",
+  "level": "A2-B1",
+  "rules": [
+    { "rule": "Present simple: habits and facts.", "example": "I go to work every day." },
+    { "rule": "Present continuous: happening now.", "example": "I am reading a book." },
+    { "rule": "Past simple: finished past actions.", "example": "I visited my friend yesterday." },
+    { "rule": "Present perfect: past action linked to now (use 'for'/'since' for duration).", "example": "I have lived here for three years." },
+    { "rule": "Third person singular adds -s in present simple.", "example": "She goes to school." }
+  ]
+}

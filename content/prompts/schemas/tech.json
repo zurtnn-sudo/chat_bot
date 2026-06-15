@@ -1,0 +1,11 @@
+{
+  "type": "object",
+  "properties": {
+    "explanation": { "type": "string" },
+    "example": { "type": "string" },
+    "correction": { "type": "string" },
+    "next_question": { "type": "string" },
+    "had_mistake": { "type": "boolean" }
+  },
+  "required": ["explanation", "example", "correction", "next_question", "had_mistake"]
+}

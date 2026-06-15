@@ -1,0 +1,10 @@
+{
+  "topic": "Articles (a / an / the)",
+  "level": "A1-A2",
+  "rules": [
+    { "rule": "Use 'a' before a consonant sound.", "example": "a cat, a book, a university" },
+    { "rule": "Use 'an' before a vowel sound.", "example": "an apple, an hour, an idea" },
+    { "rule": "Use 'the' for something specific or already mentioned.", "example": "I saw a dog. The dog was friendly." },
+    { "rule": "No article with general plural or uncountable nouns.", "example": "I like music. Cats are cute." }
+  ]
+}

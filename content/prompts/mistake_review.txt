@@ -1,0 +1,16 @@
+{preamble}
+
+Task: Help the learner review what they have been learning — both their past mistakes and the words they have saved. Explain the main mistake pattern simply and kindly for a {level} learner (and remind them of a saved word or two if helpful), then give ONE short practice question that targets these mistakes or words. Keep everything {response_length}. Reply in English only.
+
+Fields to fill:
+- explanation: a short, kind explanation of the mistake pattern(s) and/or saved words, and how to use them correctly
+- practice_question: one short practice exercise for the learner to try
+
+The learner's saved mistakes:
+{mistakes}
+
+The learner's saved words:
+{words}
+
+Learner message (optional):
+{user_text}

@@ -1,0 +1,30 @@
+{
+  "_comment": "Golden grammar set for model-based eval (requires Ollama). Checks: output parses as valid JSON with all fields, replies in English, and the corrected_sentence reasonably matches an accepted answer (substring/normalized match). Used to choose the model and gate prompt/example regressions.",
+  "cases": [
+    {
+      "text": "I goes to school every day.",
+      "accepted_corrections": ["I go to school every day."],
+      "expected_mistake_types": ["tense", "word_choice", "other"]
+    },
+    {
+      "text": "She have a cat.",
+      "accepted_corrections": ["She has a cat."],
+      "expected_mistake_types": ["word_choice", "tense", "other"]
+    },
+    {
+      "text": "I am living here since three years.",
+      "accepted_corrections": ["I have lived here for three years.", "I have been living here for three years."],
+      "expected_mistake_types": ["tense", "preposition", "other"]
+    },
+    {
+      "text": "He don't like coffee.",
+      "accepted_corrections": ["He doesn't like coffee.", "He does not like coffee."],
+      "expected_mistake_types": ["tense", "word_choice", "other"]
+    },
+    {
+      "text": "We discussed about the problem.",
+      "accepted_corrections": ["We discussed the problem."],
+      "expected_mistake_types": ["preposition", "word_choice", "other"]
+    }
+  ]
+}

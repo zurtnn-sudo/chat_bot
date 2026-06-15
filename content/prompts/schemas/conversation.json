@@ -1,0 +1,10 @@
+{
+  "type": "object",
+  "properties": {
+    "correction": { "type": "string" },
+    "answer": { "type": "string" },
+    "next_question": { "type": "string" },
+    "had_mistake": { "type": "boolean" }
+  },
+  "required": ["correction", "answer", "next_question", "had_mistake"]
+}

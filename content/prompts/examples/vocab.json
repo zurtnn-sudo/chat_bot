@@ -1,0 +1,17 @@
+[
+  {
+    "user_text": "Teach me words about home.",
+    "output": {
+      "word_1": "kitchen",
+      "definition_1": "the room where you cook and prepare food",
+      "example_1": "I make breakfast in the kitchen every morning.",
+      "word_2": "tidy",
+      "definition_2": "neat, with everything in its place",
+      "example_2": "Her bedroom is always clean and tidy.",
+      "word_3": "comfortable",
+      "definition_3": "making you feel relaxed and at ease",
+      "example_3": "This sofa is very comfortable.",
+      "practice_question": "Which word describes a room that is neat and clean?"
+    }
+  }
+]

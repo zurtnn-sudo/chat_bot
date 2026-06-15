@@ -1,0 +1,8 @@
+{
+  "type": "object",
+  "properties": {
+    "explanation": { "type": "string" },
+    "practice_question": { "type": "string" }
+  },
+  "required": ["explanation", "practice_question"]
+}

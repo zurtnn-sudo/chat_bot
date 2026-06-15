@@ -1,0 +1,17 @@
+{preamble}
+
+Task: Teach three useful English words suitable for a {level} learner. If the learner named a safe everyday theme, use it; otherwise pick a safe everyday theme (home, food, work, study, travel, feelings, nature). For each word give a simple definition and one example sentence. Then give one short practice question. Keep everything {response_length} and safe for all ages. Reply in English only. Do not use words about restricted topics.
+
+Fields to fill:
+- word_1, word_2, word_3: three level-appropriate words
+- definition_1, definition_2, definition_3: a simple definition for each matching word
+- example_1, example_2, example_3: one short example sentence for each matching word
+- practice_question: one short practice question using one of the three words
+
+{examples}
+
+Vetted words for this level (you may teach three of these, or choose your own safe everyday words):
+{suggestions}
+
+Learner request (optional):
+{user_text}

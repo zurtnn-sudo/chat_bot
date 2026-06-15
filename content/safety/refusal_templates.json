@@ -1,0 +1,9 @@
+{
+  "non_english": "Please try writing your question in English. I will help you correct it.",
+  "restricted_topic": "I'm here to help you practice English for educational purposes. Let's choose a safe learning topic. Please write one sentence about your daily routine.",
+  "non_educational": "Let's keep our focus on English practice. Please write one sentence about your day, and I'll help you improve it.",
+  "output_filtered": "Let's try that again with a simple English practice sentence. Could you describe your morning routine?",
+  "model_unavailable": "The tutor's language engine is not running right now. Please make sure the local model is started, then try again.",
+  "no_mistakes": "You have no saved mistakes to review yet. Let's practice first — try the Grammar or Free Practice mode, and I'll save anything to review here later.",
+  "identity": "I'm your English tutor — I don't have a name. I'm here to help you practice English. What would you like to work on today?"
+}

@@ -1,0 +1,11 @@
+{
+  "topic": "Basic sentence structure",
+  "level": "A1-B1",
+  "rules": [
+    { "rule": "Word order is Subject + Verb + Object.", "example": "I (S) like (V) coffee (O)." },
+    { "rule": "Make questions with do/does in present simple.", "example": "Do you like tea? Does she work here?" },
+    { "rule": "Make negatives with do not / does not.", "example": "I do not like cold weather." },
+    { "rule": "Use 'and', 'but', 'because' to join ideas.", "example": "I was tired, but I finished my work." },
+    { "rule": "Start sentences with a capital letter and end with punctuation.", "example": "We met at the park." }
+  ]
+}
