@@ -84,6 +84,7 @@ Runs the safety, meta, and per-mode suites with no network. See
 | [`docs/SAFETY.md`](docs/SAFETY.md) | Per-mode safety policy + threat model |
 | [`docs/MIGRATION_LAN.md`](docs/MIGRATION_LAN.md) | Multi-user LAN server design |
 | [`DEPLOY_OFFLINE.md`](DEPLOY_OFFLINE.md) | Air-gapped install & deployment |
+| [`GPU_README.md`](GPU_README.md) | **GPU acceleration** — annotated GPU code paths + enabling guide |
 
 ## Security & offline guarantee
 
